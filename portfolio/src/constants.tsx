@@ -80,7 +80,7 @@ export type PublishingItem = {
 }
 
 export const PUBLISHING_ITEMS: PublishingItem[] = [
-    { name: 'hospital-homepage', date: '2026-10-07', github: 'https://github.com/yeongsingim923-bot/hoshital', live: 'https://yuyi24.mycafe24.com/hospital/' },
+    { name: 'hospital-homepage', date: '2026-10-07', github: 'https://github.com/yeongsingim923-bot/hospital', live: 'https://yuyi24.mycafe24.com/hospital/' },
     { name: 'kanu-redesign', date: '2026-10-21', github: 'https://github.com/yeongsingim923-bot/KANU', live: 'https://yuyi24.mycafe24.com/KANU/' },
     { name: 'gatbbang', date: '2026-11-09', github: 'https://github.com/yeongsingim923-bot/bread', live: 'https://yuyi24.mycafe24.com/bread/' },
 ]
