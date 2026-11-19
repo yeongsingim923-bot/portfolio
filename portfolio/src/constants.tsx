@@ -99,7 +99,7 @@ export type ProjectItem = {
 export const PROJECTS: ProjectItem[] = [
     { name: '편한속내과', desc: '내과 병원 홈페이지', url: 'https://yuyi24.mycafe24.com/hospital/', image:'project-hospital.png', color: 'green',  },
     { name: 'KANU', desc: '카누 홈페이지 리디자인', url: 'https://yuyi24.mycafe24.com/KANU/', image:'project-kanu.png', color: 'black',  },
-    { name: '갓빵', desc: '갓빵 홈페이지', url: 'https://yuyi24.mycafe24.com/bread/', image:'project-bread.png', color: 'white',  },
+    { name: '갓빵', desc: '갓빵 홈페이지', url: 'https://yuyi24.mycafe24.com/bread/', image:'project-bread.jpg', color: 'white',  },
     { name: 'Coming soon', desc: 'Next chapter in progress.', color: 'green', comingSoon: true },
 ]
 
