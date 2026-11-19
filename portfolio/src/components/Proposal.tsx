@@ -119,7 +119,7 @@ function Proposal() {
             <div className="pf-face-board">
                 <img
                     className="pf-face"
-                    src="/leaf-bg.png"
+                    src="leaf-bg.png"
                     alt=""
                     style={{ ...pos(707, -170, 829), height: `${(1243 / H) * 100}%` }}
                 />
@@ -134,10 +134,10 @@ function Proposal() {
 
                 {/* 화살표 */}
                 <button type="button" className="pf-arrow" style={pos(30, 448, 97)} onClick={goPrev} aria-label="이전 시안">
-                    <img src="/arrow-prev.png" alt="" />
+                    <img src="arrow-prev.png" alt="" />
                 </button>
                 <button type="button" className="pf-arrow" style={pos(1351, 448, 97)} onClick={goNext} aria-label="다음 시안">
-                    <img src="/arrow-next.png" alt="" />
+                    <img src="arrow-next.png" alt="" />
                 </button>
 
                 {/* 책 */}

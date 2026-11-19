@@ -189,7 +189,7 @@ function MainVisual() {
         <div className="mv-layer mv-shelf" style={{ ...pos(51, 480, 734), aspectRatio: '734 / 354' }}>
             {['deco', ...BOOKS.map((b) => b.id)].map((id) => {
                 const book = BOOKS.find((b) => b.id === id)
-                const src = id === 'deco' ? `/books-deco-${type}.svg` : `/book-${id}-${type}.svg`
+                const src = id === 'deco' ? `books-deco-${type}.svg` : `book-${id}-${type}.svg`
 
                 return (
                     <motion.div
@@ -226,15 +226,15 @@ function MainVisual() {
             {/* 창문 선화 */}
             <motion.div className="mv-group" variants={windowLine}>
                 <div className="mv-layer" style={pos(528, 231, 637)}>
-                    <img src="/window-line.svg" alt="" />
+                    <img src="window-line.svg" alt="" />
                 </div>
             </motion.div>
 
             {/* 창문 색 + 빛줄기 */}
             <motion.div className="mv-group" variants={windowOn}>
                 <div className="mv-layer" style={pos(528, 231, 637)}>
-                    <img src="/window-light.svg" alt="" />
-                    <img src="/window-color.svg" alt="" />
+                    <img src="window-light.svg" alt="" />
+                    <img src="window-color.svg" alt="" />
                 </div>
             </motion.div>
 
@@ -247,7 +247,7 @@ function MainVisual() {
             <div className="mv-group">
                 {renderShelf('line')}
                 <motion.div className="mv-layer" style={pos(993, 477, 363)} variants={showPlantLine}>
-                    <img src="/plant-line.png" alt="" />
+                    <img src="plant-line.png" alt="" />
                 </motion.div>
             </div>
 
@@ -255,11 +255,11 @@ function MainVisual() {
             <motion.div className="mv-group" variants={spreadColor}>
                 {renderShelf('color')}
                 <div className="mv-layer" style={pos(1013, 477, 363)}>
-                    <img src="/plant-shadow.png" alt="" />
+                    <img src="plant-shadow.png" alt="" />
                 </div>
 
                 <div className="mv-layer" style={pos(993, 477, 363)}>
-                    <img src="/plant-color.png" alt="" />
+                    <img src="plant-color.png" alt="" />
                 </div>
             </motion.div>
 
@@ -295,7 +295,7 @@ function MainVisual() {
                 <div className="mv-face-board">
                     <img
                         className="mv-face"
-                        src="/leaf-bg.png"
+                        src="leaf-bg.png"
                         alt=""
                         style={{ ...pos(707, H - 170, 829), height: `${(1243 / H) * 100}%` }}
                     />

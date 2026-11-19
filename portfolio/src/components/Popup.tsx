@@ -75,7 +75,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
                         <div className="popup-top">
                             <p className="popup-title">{title}</p>
                             <button type="button" className="popup-close" onClick={onClose} aria-label="닫기">
-                                <img src="/close.png" alt="" />
+                                <img src="close.png" alt="" />
                             </button>
                         </div>
                         <div className="popup-body">{children}</div>

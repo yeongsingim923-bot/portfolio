@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useInView, type Variants } from 'motion/react'
 import SectionTitle from './SectionTitle'
 import { Toast } from './Popup'
@@ -74,11 +74,6 @@ function Contact() {
     const sceneRef = useRef<HTMLDivElement>(null)
     const sceneInView = useInView(sceneRef, { amount: 0.5 })
 
-    // 장면을 벗어나면 불 다시 켜기 (다시 들어오면 선부터 다시)
-    useEffect(() => {
-        if (!sceneInView) setLightOff(false)
-    }, [sceneInView])
-
     // 이메일 복사 (막힌 브라우저면 메일 쓰기로)
     const copyEmail = async () => {
         try {
@@ -137,16 +132,22 @@ function Contact() {
             <motion.div className="ct-dim" variants={dimRoom} initial={false} animate={state} />
 
             {/* 마지막 장면: 곡선이 창문에 닿으면 불이 꺼짐 */}
-            <div className="ct-scene" ref={sceneRef}>
+            {/* 장면을 벗어나면 불 다시 켜기 (다시 들어오면 선부터 다시) */}
+            <motion.div
+                className="ct-scene"
+                ref={sceneRef}
+                viewport={{ amount: 0.5 }}
+                onViewportLeave={() => setLightOff(false)}
+            >
                 <motion.p className="ct-thanks" variants={showThanks} initial="on" animate={state}>
                     {TEXT.thanks}
                 </motion.p>
 
                 {/* 창문 */}
                 <div className="ct-window" style={WINDOW}>
-                    <img src="/window-line.svg" alt="" />
-                    <motion.img src="/window-light.svg" alt="" variants={windowLight} initial={false} animate={state} />
-                    <motion.img src="/window-color.svg" alt="" variants={windowLight} initial={false} animate={state} />
+                    <img src="window-line.svg" alt="" />
+                    <motion.img src="window-light.svg" alt="" variants={windowLight} initial={false} animate={state} />
+                    <motion.img src="window-color.svg" alt="" variants={windowLight} initial={false} animate={state} />
 
                     {/* 창문 누르면 불 켜기/끄기 (창문 모양 자리만) */}
                     <button
@@ -180,7 +181,7 @@ function Contact() {
                         onAnimationComplete={(name) => name === 'show' && setLightOff(true)} // 선이 창문에 닿으면 불 끄기
                     />
                 </svg>
-            </div>
+            </motion.div>
 
             {/* 알림 */}
             <Toast message={toast.message} />
