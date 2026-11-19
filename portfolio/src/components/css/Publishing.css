@@ -1,0 +1,112 @@
+.publishing {
+    min-height: max(100vh, min(calc(100cqw * 898 / 1440), 898px)); /* 한 화면 꽉 (피그마 898보다 짧진 않게) */
+    background: var(--green);
+    color: var(--black);
+    overflow: hidden;
+}
+
+/* PowerShell 창 */
+.ps-window {
+    position: relative;
+    z-index: 1; /* 곡선보다 위 */
+    max-width: 1376px;
+    margin: 0 auto;
+    border: 1px solid #9a9a9a;
+    background: var(--ps-bg);
+}
+
+.ps-bar {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding-left: 8px;
+    background: var(--white);
+    color: var(--black);
+    font: 12px 'Segoe UI', sans-serif;
+}
+
+.ps-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
+
+.ps-bar-title {
+    flex: 1;
+}
+
+.ps-bar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.ps-bar-close:hover {
+    background: #e81123;
+    color: var(--white);
+}
+
+/* 터미널 글자 */
+.ps-term {
+    min-height: 460px;
+    padding: 10px 14px 40px;
+    overflow-x: auto;
+    color: var(--ps-text);
+    font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+    font-size: clamp(12px, 1.1vw, 15px);
+    line-height: 1.5;
+    white-space: pre; /* 띄어쓰기 그대로 */
+    cursor: text;
+}
+
+.ps-term p {
+    min-height: 1.5em;
+}
+
+.ps-cmd {
+    color: #ffff00; /* 명령어 노랑 */
+}
+
+.ps-head {
+    color: #13a10e; /* 표 머리 초록 */
+}
+
+.ps-link {
+    padding: 0 1px;
+}
+
+.ps-link--github {
+    color: #61d6d6; /* 청록 */
+}
+
+.ps-link--live {
+    color: #f9f1a5; /* 연노랑 */
+}
+
+/* 마우스 올리면 색 반전 */
+.ps-link:hover,
+.ps-link:focus-visible {
+    background: var(--ps-text);
+    color: var(--ps-bg);
+    outline: none;
+}
+
+/* 깜빡이는 밑줄 커서 */
+.ps-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    border-bottom: 2px solid var(--ps-text);
+    animation: ps-blink 1s steps(1) infinite;
+}
+
+@keyframes ps-blink {
+    50% {
+        opacity: 0;
+    }
+}

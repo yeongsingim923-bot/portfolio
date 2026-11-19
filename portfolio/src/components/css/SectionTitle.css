@@ -1,0 +1,21 @@
+.section-title {
+    position: relative;
+    z-index: 1;
+    max-width: 1376px;
+    margin: 0 auto clamp(32px, 4vw, 56px);
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid currentColor; /* 글자색과 같은 색 줄 */
+}
+
+.section-title h2 {
+    font-size: clamp(32px, 3.4vw, 48px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+
+/* 팟! 등장하는 묶음 (타이틀 + 내용) - 선 판보다 위 */
+.section-pop {
+    position: relative;
+    z-index: 1;
+}

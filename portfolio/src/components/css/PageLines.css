@@ -1,0 +1,30 @@
+/* 페이지 전체 (선 판의 기준) */
+main {
+    position: relative;
+    container-type: inline-size; /* 섹션 높이를 페이지 너비 기준(cqw)으로 */
+    overflow-x: clip; /* 화면 밖으로 나간 선 때문에 가로 스크롤 안 생기게 */
+}
+
+/* 선 판: 섹션 배경 위, 내용(책·터미널 등) 아래 */
+.page-lines {
+    position: absolute;
+    top: max(100vh, calc(min(100cqw, 1440px) * 862 / 1440)); /* 메인비주얼 높이 = PROPOSAL 시작 */
+    left: 0;
+    right: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 1440 판 (가운데) */
+.page-lines-board {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    aspect-ratio: 1440 / 2548; /* PageLines.tsx의 W, H (3410 - 862) */
+}
+
+.page-lines svg {
+    position: absolute;
+    overflow: visible; /* 판 밖으로 나간 선도 그리기 */
+}
+

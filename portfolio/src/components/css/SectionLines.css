@@ -1,0 +1,16 @@
+/* 섹션 배경 곡선 판 (1440 가운데, 섹션 맨 위 기준) */
+.section-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0; /* 섹션 배경 위, 내용 아래 */
+    max-width: 1440px;
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.section-lines svg {
+    position: absolute;
+    overflow: visible;
+}

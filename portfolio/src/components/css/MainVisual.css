@@ -1,0 +1,153 @@
+.main-visual {
+    background: var(--black);
+    min-height: 100vh; /* 처음 화면은 메인비주얼만 꽉 차게 */
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 화면이 판보다 길면 판을 가운데로 */
+}
+
+.mv-board {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    aspect-ratio: 1440 / 862;
+    container-type: inline-size; /* 안에서 cqw 단위 쓰기 */
+    overflow: visible;    
+}
+
+.mv-header {
+    position: absolute;
+    top: 0;
+    left: 2.64%;   /* 38px */
+    right: 2.64%;
+    height: 21.8%; /* 가로줄 y=188 */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 1.2cqw;
+    border-bottom: 1px solid var(--white);
+}
+
+.mv-title {
+    font-size: 5.56cqw; 
+    font-weight: 900;
+    line-height: 1;
+}
+
+.mv-by {
+    font-size: 2.78cqw; 
+    font-weight: 800;
+}
+
+/* 이미지 묶음: 같은 크기 이미지를 한 자리에 겹치기 */
+.mv-layer {
+    position: absolute;
+}
+
+.mv-layer img {
+    width: 100%;
+}
+
+.mv-layer img + img {
+    position: absolute;
+    inset: 0;
+}
+
+/* 책장 이미지는 마우스 이벤트 무시 */
+.mv-shelf img {
+    pointer-events: none;
+}
+
+.mv-book {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 투명 버튼 */
+.mv-book-hit {
+    position: absolute;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* 키보드(Tab)로 선택했을 때 표시 */
+.mv-book-hit:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+}
+
+.mv-line {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none; /* 곡선이 책 클릭을 막지 않게 */
+}
+
+.mv-floor {
+    position: absolute;
+    left: -100vw;
+    right: -100vw; /* 넓은 화면에서도 오른쪽 끝까지 */
+    top: 97%; /* y=836 */
+    height: 1px;
+    background: var(--white);
+}
+
+/* 선화 덮기*/
+.mv-group {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* 투명 버튼 묶음은 이미지가 없어서 높이를 직접 지정 */
+.mv-hits {
+    pointer-events: none;
+}
+
+.mv-hits .mv-book-hit {
+    pointer-events: auto;
+}
+
+/* 책 하나씩 감싸는 상자: 책장 전체 크기로 겹치기 */
+.mv-book-wrap {
+    position: absolute;
+    inset: 0;
+}
+
+/* 스크롤하면 번지는 민트 덮개 */
+.mv-to-mint {
+    position: absolute;
+    inset: 0;
+    background: var(--mint);
+    pointer-events: none;
+}
+
+/* 화면이 1440보다 클 때만: 곡선 양 끝을 서서히 사라지게 */
+@media (min-width: 1441px) {
+  .mv-line {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+}
+
+/* 민트 덮개 안의 얼굴 판 (1440 가운데, 섹션 맨 아래에 붙여서 PROPOSAL 얼굴과 이어지게) */
+.mv-face-board {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 1440px;
+    margin: 0 auto;
+    aspect-ratio: 1440 / 862;
+}
+
+.mv-face {
+    position: absolute;
+    max-width: none;
+}

@@ -1,0 +1,285 @@
+.proposal {
+    background: var(--mint);
+    color: var(--black);
+    min-height: 100vh; /* 한 화면 꽉 (다음 섹션이 미리 안 보이게) */
+    padding: 0;
+    overflow: hidden; 
+}
+
+.pf-board {
+    position: relative;
+    z-index: 1; 
+    max-width: 1440px;
+    margin: 0 auto;
+    aspect-ratio: 1440 / 825;
+    container-type: inline-size; 
+}
+
+/* 배경 얼굴 판 */
+.pf-face-board {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: 1440px;
+    margin: 0 auto;
+    aspect-ratio: 1440 / 825;
+    pointer-events: none;
+}
+
+.pf-face {
+    position: absolute;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* 타이틀 + 가로줄 */
+.proposal .section-title {
+    position: absolute;
+    top: 0;
+    left: 2.4%;    /* 35px */
+    right: 1.2%;   /* 17px */
+    height: 19.2%; /* 가로줄 y=159 */
+    display: flex;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0 0 1.3cqw 0.6cqw;
+    border-bottom: 1px solid var(--black);
+}
+
+.proposal .section-title h2 {
+    font-size: 4.45cqw; /* 64px */
+}
+
+/* 화살표 */
+.pf-arrow {
+    position: absolute;
+    z-index: 4;
+    transition: transform 0.25s;
+}
+
+.pf-arrow img {
+    width: 100%;
+}
+
+.pf-arrow:hover {
+    transform: scale(1.08) rotate(-6deg);
+}
+
+.pf-arrow:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+/* 책 */
+.pf-wrap {
+    position: absolute;
+    z-index: 1; /* 곡선보다 위 */
+}
+
+/* 초록 얼굴 */
+.pf-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 2.4cqw -1.53cqw -2.4cqw 1.53cqw;
+    background: var(--green);
+}
+
+.pf-book {
+    position: relative;
+    z-index: 1;
+    outline: 1px solid var(--black);
+}
+
+/* 책갈피 */
+.pf-marks {
+    position: absolute;
+    inset: 0;
+    z-index: 2; /* 책보다 위 */
+    pointer-events: none;
+}
+
+.pf-mark {
+    position: absolute;
+    top: 0;
+    height: 0;
+    pointer-events: auto;
+    transition: left 0.8s cubic-bezier(0.45, 0.05, 0.3, 1); /* 넘기는 동안 미끄러지듯 */
+}
+
+/* 단색 띠 */
+.pf-mark-tab {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    transform-origin: bottom;
+    transition: transform 0.25s, opacity 0.3s;
+}
+
+.pf-mark:hover .pf-mark-tab {
+    transform: scaleY(1.4);
+}
+
+.pf-mark.is-current {
+    cursor: default;
+}
+
+.pf-mark.is-current .pf-mark-tab {
+    opacity: 0;
+}
+
+.pf-mark:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 16px;
+}
+
+/* 그림 책갈피 (움직임은 Proposal.tsx의 dropRibbon) */
+.pf-mark-ribbon {
+    position: absolute;
+    left: 0;
+    max-width: none;
+    pointer-events: none;
+    filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.2));
+}
+
+/* 페이지 */
+.pf-page {
+    position: relative;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.pf-page--image {
+    border-right: 1px solid var(--black);
+}
+
+/* 시안 이미지 자리 */
+.pf-thumb {
+    position: absolute;
+    inset: 3.05cqw 2.73cqw 2.94cqw 2.51cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--gray);
+    cursor: zoom-in;
+}
+
+.pf-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.pf-thumb:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 4px;
+}
+
+/* 돋보기 */
+.pf-zoom {
+    position: relative;
+    z-index: 2;
+    width: 36%;
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transition: transform 0.3s;
+}
+
+.pf-thumb:has(img) .pf-zoom {
+    opacity: 0;
+}
+
+.pf-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.pf-thumb:has(img):hover::after,
+.pf-thumb:hover .pf-zoom {
+    opacity: 1;
+}
+
+.pf-thumb:hover .pf-zoom {
+    transform: scale(1.1);
+}
+
+/* 정보 페이지 */
+.pf-page--info {
+    padding: 3.5cqw 4.8cqw 0 5.13cqw;
+}
+
+.pf-category {
+    font-size: 1.36cqw; /* 20px */
+    font-weight: 500;
+}
+
+.pf-title {
+    margin-top: 2.2cqw;
+    padding-bottom: 0.3cqw;
+    border-bottom: 1px solid var(--black);
+    font-size: 2.6cqw; /* 37px */
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pf-meta {
+    display: grid;
+    grid-template-columns: 3.93cqw 1fr; /* 이름 칸 57px */
+    margin: 0.9cqw 0 0.7cqw;
+    font-size: 1.09cqw;    /* 16px */
+    line-height: 2.18cqw;  /* 31px */
+}
+
+.pf-meta dt {
+    color: #888;
+}
+
+.pf-meta dd {
+    font-weight: 600;
+}
+
+.pf-desc {
+    padding-top: 0.6cqw;
+    border-top: 1px solid var(--black);
+    font-size: 1.09cqw;
+    font-weight: 600;
+    line-height: 2.18cqw;
+}
+
+/* 팝업 안 시안 이미지 */
+.pf-zoom-image {
+    width: 100%;
+}
+
+.pf-zoom-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    background: var(--gray);
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* 화면 읽기 프로그램용 (눈에는 안 보임) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
