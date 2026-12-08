@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'motion/react'
 import { TypeAnimation } from 'react-type-animation'
-import SectionTitle from './SectionTitle'
-import { PUBLISHING_ITEMS } from '../constants'
-import { popInView } from '../popIn'
-import SectionLines from './SectionLines'
-import './css/Publishing.css'
+import SectionTitle from '../components/SectionTitle'
+import { PUBLISHING_ITEMS } from '../data/constants'
+import { popInView } from '../data/popIn'
+import SectionLines from '../components/SectionLines'
+import '../css/section/Publishing.css'
 
 // 터미널 글자
 const TERMINAL = {
@@ -100,10 +100,16 @@ function Publishing() {
                                         {item.name.padEnd(NAME_WIDTH)}
                                         <a className="ps-link ps-link--github" href={item.github} target="_blank" rel="noreferrer">
                                             [GitHub]
-                                        </a>{' '}
-                                        <a className="ps-link ps-link--live" href={item.live} target="_blank" rel="noreferrer">
-                                            [Live]
                                         </a>
+                                        
+                                        {item.live && (
+                                            <>
+                                                {' '}
+                                                <a className="ps-link ps-link--live" href={item.live} target="_blank" rel="noreferrer">
+                                                    [Live]
+                                                </a>
+                                            </>
+                                        )}
                                     </p>
                                 ))}
                                 <br />

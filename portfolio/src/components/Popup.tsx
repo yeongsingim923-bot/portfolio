@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion, type Variants } from 'motion/react'
-import { POPUP } from '../constants'
-import './css/Popup.css'
+import { POPUP } from '../data/constants'
+import '../css/components/Popup.css'
 
 // 열고 닫는 속도
 const FADE = { duration: POPUP.duration }
@@ -75,7 +75,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
                         <div className="popup-top">
                             <p className="popup-title">{title}</p>
                             <button type="button" className="popup-close" onClick={onClose} aria-label="닫기">
-                                <img src="close.png" alt="" />
+                                <img src="image/common/close.png" alt="" />
                             </button>
                         </div>
                         <div className="popup-body">{children}</div>

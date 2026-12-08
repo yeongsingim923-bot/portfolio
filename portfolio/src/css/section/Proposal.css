@@ -226,13 +226,35 @@
     font-weight: 500;
 }
 
-.pf-title {
+/* 제목 줄 */
+.pf-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: 2.2cqw;
     padding-bottom: 0.3cqw;
     border-bottom: 1px solid var(--black);
+}
+
+.pf-title {
     font-size: 2.6cqw; /* 37px */
     font-weight: 700;
     line-height: 1.2;
+}
+
+/* 사이트 바로가기 */
+.pf-site {
+    padding: 0.4cqw 0.8cqw;
+    border: 1px solid var(--black);
+    box-shadow: 2px 2px 0 var(--green);
+    font-size: 0.83cqw; /* 12px */
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.pf-site:hover {
+    background: var(--black);
+    color: var(--white);
 }
 
 .pf-meta {
@@ -257,6 +279,18 @@
     font-size: 1.09cqw;
     font-weight: 600;
     line-height: 2.18cqw;
+}
+
+.pf-works {
+    position: absolute;
+    left: 5.13cqw;   /* 74px - 위 글씨들이랑 같은 시작선 */
+    bottom: 3.1cqw;  /* 45px */
+    font-size: 1.09cqw; /* 16px */
+    font-weight: 400;
+}
+
+.pf-works:hover {
+    text-decoration: underline;
 }
 
 /* 팝업 안 시안 이미지 */

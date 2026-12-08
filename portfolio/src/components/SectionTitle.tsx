@@ -1,4 +1,4 @@
-import './css/SectionTitle.css'
+import '../css/components/SectionTitle.css'
 
 // 섹션 제목 + 아래 가로줄
 function SectionTitle({ title }: { title: string }) {

@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, type Variants } from 'motion/react'
-import SectionTitle from './SectionTitle'
-import { Toast } from './Popup'
+import SectionTitle from '../components/SectionTitle'
+import { Toast } from '../components/Popup'
 import { useToast } from '../hooks/useToast'
-import { CONTACT_INFO, TEXT } from '../constants'
-import { popInView } from '../popIn'
-import SectionLines from './SectionLines'
-import './css/Contact.css'
+import { CONTACT_INFO, TEXT } from '../data/constants'
+import { popInView } from '../data/popIn'
+import SectionLines from '../components/SectionLines'
+import '../css/section/Contact.css'
 
 // 마지막 장면 (곡선 + 창문 빛줄기까지)
 const W = 1440
@@ -145,9 +145,9 @@ function Contact() {
 
                 {/* 창문 */}
                 <div className="ct-window" style={WINDOW}>
-                    <img src="window-line.svg" alt="" />
-                    <motion.img src="window-light.svg" alt="" variants={windowLight} initial={false} animate={state} />
-                    <motion.img src="window-color.svg" alt="" variants={windowLight} initial={false} animate={state} />
+                    <img src="image/common/windows/window-line.svg" alt="" />
+                    <motion.img src="image/common/windows/window-light.svg" alt="" variants={windowLight} initial={false} animate={state} />
+                    <motion.img src="image/common/windows/window-color.svg" alt="" variants={windowLight} initial={false} animate={state} />
 
                     {/* 창문 누르면 불 켜기/끄기 (창문 모양 자리만) */}
                     <button

@@ -1,12 +1,12 @@
 import { forwardRef, useCallback, useRef, useState, type ReactNode } from 'react'
 import HTMLFlipBook from 'react-pageflip'
 import { motion, type Variants } from 'motion/react'
-import SectionTitle from './SectionTitle'
-import { Modal } from './Popup'
-import { PROPOSALS, RIBBONS } from '../constants'
-import { popInView } from '../popIn'
-import SectionLines from './SectionLines'
-import './css/Proposal.css'
+import SectionTitle from '../components/SectionTitle'
+import { Modal } from '../components/Popup'
+import { PROPOSALS, RIBBONS } from '../data/constants'
+import { popInView } from '../data/popIn'
+import SectionLines from '../components/SectionLines'
+import '../css/section/Proposal.css'
 
 // 피그마 기준 크기
 const W = 1440
@@ -81,6 +81,11 @@ function Proposal() {
     const [current, setCurrent] = useState(0)                       // 지금 시안
     const [target, setTarget] = useState<number | null>(null)       // 넘어가는 중인 목적지
     const [zoomIndex, setZoomIndex] = useState<number | null>(null) // 크게 보는 시안
+    const [zoomKind, setZoomKind] = useState<'image' | 'works'>('image')    
+    const openZoom = (i: number, kind: 'image' | 'works') => {
+        setZoomKind(kind)
+        setZoomIndex(i)
+    }
 
     const last = PROPOSALS.length - 1
     const shown = target ?? current // 책갈피 기준: 넘어가는 중이면 목적지
@@ -119,7 +124,7 @@ function Proposal() {
             <div className="pf-face-board">
                 <img
                     className="pf-face"
-                    src="leaf-bg.png"
+                    src="image/common/leaf-bg.png"
                     alt=""
                     style={{ ...pos(707, -170, 829), height: `${(1243 / H) * 100}%` }}
                 />
@@ -134,10 +139,10 @@ function Proposal() {
 
                 {/* 화살표 */}
                 <button type="button" className="pf-arrow" style={pos(30, 448, 97)} onClick={goPrev} aria-label="이전 시안">
-                    <img src="arrow-prev.png" alt="" />
+                    <img src="image/proposal/arrows/arrow-prev.png" alt="" />
                 </button>
                 <button type="button" className="pf-arrow" style={pos(1351, 448, 97)} onClick={goNext} aria-label="다음 시안">
-                    <img src="arrow-next.png" alt="" />
+                    <img src="image/proposal/arrows/arrow-next.png" alt="" />
                 </button>
 
                 {/* 책 */}
@@ -176,7 +181,7 @@ function Proposal() {
                         {PROPOSALS.flatMap((item, i) => [
                             // 왼쪽: 시안 이미지
                             <Page key={`img-${i}`} className="pf-page--image">
-                                <button type="button" className="pf-thumb" onClick={() => setZoomIndex(i)}>
+                                <button type="button" className="pf-thumb" onClick={() => openZoom(i, 'image')}>
                                     {item.image && <img src={item.image} alt={`${item.title} 시안`} />}
                                     <svg className="pf-zoom" viewBox="0 0 120 120" aria-hidden="true">
                                         <circle cx="50" cy="50" r="32" />
@@ -188,9 +193,21 @@ function Proposal() {
 
                             // 오른쪽: 정보
                             <Page key={`info-${i}`} className="pf-page--info">
-                                <p className="pf-category">{pad(i + 1)}. {item.category}</p>
-                                <h3 className="pf-title">{item.title}</h3>
-                                <dl className="pf-meta">
+                                <p className='pf-category'>{pad(i + 1)}. {item.category}</p>
+                                <div className="pf-title-row">
+                                    <h3 className="pf-title">{item.title}</h3>
+                                    {item.url && (
+                                        <a className="pf-site" 
+                                            href={item.url} target="_blank" 
+                                            rel="noreferrer"
+                                            onMouseMove={(e) => e.stopPropagation()}
+                                            onMouseDown={(e) => e.stopPropagation()}
+                                        >
+                                            사이트 바로가기
+                                        </a>
+                                    )}
+                                </div>
+                                    <dl className="pf-meta">
                                     <dt>기간</dt>
                                     <dd>{item.period}</dd>
                                     <dt>도구</dt>
@@ -199,6 +216,11 @@ function Proposal() {
                                     <dd>{item.role}</dd>
                                 </dl>
                                 <p className="pf-desc">{item.desc}</p>
+                                {item.works && (
+                                    <button type='button' className='pf-works' onClick={() => openZoom(i, 'works')}>
+                                        전체 작업물 보기 →
+                                    </button>
+                                )}
                             </Page>,
                         ])}
                     </HTMLFlipBook>
@@ -241,8 +263,12 @@ function Proposal() {
                 title={zoomItem ? `${pad((zoomIndex ?? 0) + 1)}. ${zoomItem.category} · ${zoomItem.title}` : ''}
                 onClose={closeZoom}
             >
-                {zoomItem?.image ? (
-                    <img className="pf-zoom-image" src={zoomItem.image} alt={`${zoomItem.title} 시안`} />
+                {(zoomKind === 'works' ? zoomItem?.works : zoomItem?.image) ? (
+                    <img
+                        className="pf-zoom-image"
+                        src={zoomKind === 'works' ? zoomItem?.works : zoomItem?.image}
+                        alt={`${zoomItem?.title} ${zoomKind === 'works' ? '전체 작업물' : '시안'}`}
+                    />
                 ) : (
                     <div className="pf-zoom-empty">시안 이미지를 넣어주세요</div>
                 )}

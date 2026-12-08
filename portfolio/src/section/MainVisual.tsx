@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionTemplate, type Variants } from 'motion/react'
-import './css/MainVisual.css'
+import '../css/section/MainVisual.css'
 
 // 피그마 기준 크기 
 const W = 1440
@@ -189,7 +189,7 @@ function MainVisual() {
         <div className="mv-layer mv-shelf" style={{ ...pos(51, 480, 734), aspectRatio: '734 / 354' }}>
             {['deco', ...BOOKS.map((b) => b.id)].map((id) => {
                 const book = BOOKS.find((b) => b.id === id)
-                const src = id === 'deco' ? `books-deco-${type}.svg` : `book-${id}-${type}.svg`
+                const src = id === 'deco' ? `image/main/books/books-deco-${type}.svg` : `image/main/books/book-${id}-${type}.svg`
 
                 return (
                     <motion.div
@@ -219,22 +219,22 @@ function MainVisual() {
             >
             {/* 타이틀 */}
             <motion.header className="mv-header" variants={fadeTitle}>
-                <h1 className="mv-title">***'s Portfolio</h1>
-                <p className="mv-by">by ***</p>
+                <h1 className="mv-title">김영신's Portfolio</h1>
+                <p className="mv-by">by 김영신</p>
             </motion.header>
 
             {/* 창문 선화 */}
             <motion.div className="mv-group" variants={windowLine}>
                 <div className="mv-layer" style={pos(528, 231, 637)}>
-                    <img src="window-line.svg" alt="" />
+                    <img src="image/common/windows/window-line.svg" alt="" />
                 </div>
             </motion.div>
 
             {/* 창문 색 + 빛줄기 */}
             <motion.div className="mv-group" variants={windowOn}>
                 <div className="mv-layer" style={pos(528, 231, 637)}>
-                    <img src="window-light.svg" alt="" />
-                    <img src="window-color.svg" alt="" />
+                    <img src="image/common/windows/window-light.svg" alt="" />
+                    <img src="image/common/windows/window-color.svg" alt="" />
                 </div>
             </motion.div>
 
@@ -247,7 +247,7 @@ function MainVisual() {
             <div className="mv-group">
                 {renderShelf('line')}
                 <motion.div className="mv-layer" style={pos(993, 477, 363)} variants={showPlantLine}>
-                    <img src="plant-line.png" alt="" />
+                    <img src="image/main/plant/plant-line.png" alt="" />
                 </motion.div>
             </div>
 
@@ -255,11 +255,11 @@ function MainVisual() {
             <motion.div className="mv-group" variants={spreadColor}>
                 {renderShelf('color')}
                 <div className="mv-layer" style={pos(1013, 477, 363)}>
-                    <img src="plant-shadow.png" alt="" />
+                    <img src="image/main/plant/plant-shadow.png" alt="" />
                 </div>
 
                 <div className="mv-layer" style={pos(993, 477, 363)}>
-                    <img src="plant-color.png" alt="" />
+                    <img src="image/main/plant/plant-color.png" alt="" />
                 </div>
             </motion.div>
 
@@ -295,7 +295,7 @@ function MainVisual() {
                 <div className="mv-face-board">
                     <img
                         className="mv-face"
-                        src="leaf-bg.png"
+                        src="image/common/leaf-bg.png"
                         alt=""
                         style={{ ...pos(707, H - 170, 829), height: `${(1243 / H) * 100}%` }}
                     />

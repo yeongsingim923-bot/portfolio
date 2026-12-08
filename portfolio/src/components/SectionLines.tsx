@@ -1,6 +1,6 @@
 import { motion, type Variants } from 'motion/react'
-import { ENTER } from '../popIn'
-import './css/SectionLines.css'
+import { ENTER } from '../data/popIn'
+import '../css/components/SectionLines.css'
 
 const W = 1440
 

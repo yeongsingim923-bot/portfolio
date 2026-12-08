@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { LayoutGroup, motion, type Variants } from 'motion/react'
-import SectionTitle from './SectionTitle'
-import { Toast } from './Popup'
+import SectionTitle from '../components/SectionTitle'
+import { Toast } from '../components/Popup'
 import { useToast } from '../hooks/useToast'
-import { PROJECTS, TEXT, type ProjectItem } from '../constants'
-import { popInView } from '../popIn'
-import SectionLines from './SectionLines'
-import './css/Project.css'
+import { PROJECTS, TEXT, type ProjectItem } from '../data/constants'
+import { popInView } from '../data/popIn'
+import SectionLines from '../components/SectionLines'
+import '../css/section/Project.css'
 
 // 책마다 왼쪽 들여쓰기 (삐뚤게 쌓인 느낌)
 const INDENTS = ['0%', '6%', '2%', '0%', '4%']

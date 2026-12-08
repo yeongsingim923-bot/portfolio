@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { POPUP } from '../constants'
+import { POPUP } from '../data/constants'
 
 // 작은 알림을 띄우는 훅
 // const toast = useToast()  →  toast.show('Copied!')  →  1.5초 뒤 자동으로 사라짐

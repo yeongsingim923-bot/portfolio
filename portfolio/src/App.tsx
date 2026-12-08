@@ -1,8 +1,8 @@
-import MainVisual from "./components/MainVisual";
-import Proposal from "./components/Proposal";
-import Publishing from "./components/Publishing";
-import Project from "./components/Project";
-import Contact from "./components/Contact";
+import MainVisual from "./section/MainVisual";
+import Proposal from "./section/Proposal";
+import Publishing from "./section/Publishing";
+import Project from "./section/Project";
+import Contact from "./section/Contact";
 import { useSectionPaging } from "./hooks/useSectionPaging";
 
 export default function App() {
